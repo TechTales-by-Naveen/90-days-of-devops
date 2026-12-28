@@ -2,31 +2,19 @@
 
 Practice for **[TechTales by Naveen](https://www.youtube.com/@TechTales_by_Naveen)**: learn tech with funny stories.
 
-Watch a story, then come here and try it yourself. Each exercise takes about 5 minutes.
+Watch a story, then come here and try it yourself.
 
-## Stories
+**[Open TechTales Town](https://techtales-by-naveen.github.io/90-days-of-devops/)**: games and a practice terminal, on your phone or laptop. No account needed.
 
-| # | Story | What you practise |
+## What is here
+
+| Folder | What you find | Where it works |
 |---|---|---|
-| 2 | [The machine that ate the bills](02-the-machine-that-ate-the-bills/README.md) | Find out what is filling a server |
-| 3 | [Where is order 42?](03-where-is-order-42/README.md) | Move around in Linux and find a lost file |
-| 4 | [Did uncle pay?](04-did-uncle-pay/README.md) | Search 5,000 bills in one second |
+| [practice](practice/README.md) | Exercises for each story, with answers | Laptop, on a real Linux |
+| [games](games) | [The bill machine](https://techtales-by-naveen.github.io/90-days-of-devops/games/bill-machine/) and [Did uncle pay?](https://techtales-by-naveen.github.io/90-days-of-devops/games/did-uncle-pay/) | Phone or laptop |
+| [terminal](terminal) | [Practice terminal](https://techtales-by-naveen.github.io/90-days-of-devops/terminal/) with ten small tasks | Phone or laptop |
 
-Story 1 has no commands. Just watch it and laugh. More exercises will be added with new stories.
-
-## Where can I type the commands?
-
-Pick one:
-
-- **In your browser:** sign in to GitHub, press the green **Code** button on this page, open the **Codespaces** tab and create a codespace. You get a real Linux terminal. Free accounts have a monthly limit, so stop the codespace when you finish.
-- **Linux or Mac:** open the **Terminal** app.
-- **Windows:** install [WSL](https://learn.microsoft.com/windows/wsl/install), then open **Ubuntu**.
-
-## Three rules
-
-1. **Do every exercise in its practice folder.** Each one starts by making a folder for you.
-2. **Read a command before you press Enter**, above all when it starts with `rm`. It deletes files, and there is no recycle bin.
-3. **Try first, then look at the answers.** Being stuck for two minutes is how you learn.
+New to Linux? Start with the terminal. Nothing there is real, so nothing can break.
 
 ## Follow the stories
 
