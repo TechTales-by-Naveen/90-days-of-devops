@@ -6,7 +6,11 @@ Each day has its own folder. Open the folder, read the notes from top to bottom,
 
 ## Notes
 
-The first notes come on **January 1, 2027**. After that, a new folder is added every day.
+| Day | Topic |
+|---|---|
+| [Day 01](Day-01/README.md) | What is an application? |
+
+New notes come every day.
 
 ## What we will learn
 
