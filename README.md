@@ -10,6 +10,7 @@ Each day has its own folder. Open the folder, read the notes from top to bottom,
 |---|---|
 | [Day 01](Day-01/README.md) | What is an application? |
 | [Day 02](Day-02/README.md) | How is software made? (SDLC) |
+| [Day 03](Day-03/README.md) | Waterfall and Agile |
 
 New notes come every day.
 
