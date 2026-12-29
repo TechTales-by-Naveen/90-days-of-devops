@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Practice terminal | TechTales by Naveen</title>
+<script>
+/* Counts visits, starts and finishes. No cookies, no names. Open any page with ?dontcount to leave this browser out, ?docount to undo it. */
+(()=>{const Q=location.search,seen={};let off=location.hostname!=='techtales-by-naveen.github.io'||/[?&]preview/.test(Q);
+try{if(/[?&]dontcount/.test(Q))localStorage.setItem('ttSkip','1');if(/[?&]docount/.test(Q))localStorage.removeItem('ttSkip');off=off||localStorage.getItem('ttSkip')==='1'}catch{}
+let ref='';try{const u=new URL(document.referrer);if(u.host!==location.host)ref=u.origin}catch{}
+window.ttCount=(p,t,e)=>{if(off||seen[p])return;seen[p]=1;const d=new URLSearchParams({p,t,s:screen.width,rnd:Math.random().toString(36).slice(2,8)});if(e)d.set('e','true');if(ref&&!e)d.set('r',ref);if(navigator.webdriver)d.set('b','153');const u='https://techtalesbynaveen.goatcounter.com/count?'+d;try{if(navigator.sendBeacon&&navigator.sendBeacon(u))return}catch{}new Image().src=u};
+const N='Terminal',go=()=>{const k=document.getElementById('lk');k?ttCount(N+': came before it opened',N+': came before it opened',1):ttCount('/terminal',N)};
+document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go();addEventListener('submit',e=>{const i=document.getElementById('in');if(i&&i.value.trim())window.ttCount&&ttCount('Terminal: started','Terminal: started',1)},true);})();
+</script>
 <meta name="description" content="Type real Linux commands on your phone or laptop. Ten small tasks, free practice, and nothing can break.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TechTales by Naveen">
 <meta property="og:title" content="A practice terminal for beginners"><meta property="og:description" content="Type real Linux commands on your phone or laptop. Ten small tasks, free practice, and nothing can break.">
@@ -266,7 +275,7 @@ function enter(l){print('','');const d=document.createElement('div');d.className
  if(l.trim()){const H=sh.s.hist;if(H[H.length-1]!==l){H.push(l);if(H.length>200)H.shift()}}hi=sh.s.hist.length;
  const r=sh.run(l);if(r.clear)$('out').textContent='';let n=0;for(const[t,c]of r.seq){n+=t.length;print(n>20000?t.slice(0,4000)+'\n... too long to show here ...':t,c)}
  after(r);if(r.edit)edit(r.edit)}
-function after(r){const T=TASKS[cur];let m='';if(!free&&!won){if(T.ok(sh,r)){won=true;if(!done.includes(cur))done.push(cur);print('Well done! '+T.d,'g')}else if(T.bad&&T.bad(sh))m='Oh no, that file was needed! On a real server there is no undo. Press "Start this task again".'}
+function after(r){const T=TASKS[cur];let m='';if(!free&&!won){if(T.ok(sh,r)){won=true;if(!done.includes(cur))done.push(cur);if(done.length===TASKS.length)window.ttCount&&ttCount('Terminal: finished all tasks','Terminal: finished all tasks',1);window.ttCount&&ttCount('Terminal: solved a task','Terminal: solved a task',1);print('Well done! '+T.d,'g')}else if(T.bad&&T.bad(sh))m='Oh no, that file was needed! On a real server there is no undo. Press "Start this task again".'}
  const h=$('hint').textContent;if(won&&!free||m)card(m);else{$('ps').textContent=ps()}store();down()}
 $('row').onsubmit=e=>{e.preventDefault();const l=$('in').value;$('in').value='';enter(l)};
 const put=x=>{const i=$('in'),a=i.selectionStart??i.value.length,b=i.selectionEnd??a;i.value=i.value.slice(0,a)+x+i.value.slice(b);i.setSelectionRange(a+x.length,a+x.length)};

@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>The bill machine | TechTales by Naveen</title>
+<script>
+/* Counts visits, starts and finishes. No cookies, no names. Open any page with ?dontcount to leave this browser out, ?docount to undo it. */
+(()=>{const Q=location.search,seen={};let off=location.hostname!=='techtales-by-naveen.github.io'||/[?&]preview/.test(Q);
+try{if(/[?&]dontcount/.test(Q))localStorage.setItem('ttSkip','1');if(/[?&]docount/.test(Q))localStorage.removeItem('ttSkip');off=off||localStorage.getItem('ttSkip')==='1'}catch{}
+let ref='';try{const u=new URL(document.referrer);if(u.host!==location.host)ref=u.origin}catch{}
+window.ttCount=(p,t,e)=>{if(off||seen[p])return;seen[p]=1;const d=new URLSearchParams({p,t,s:screen.width,rnd:Math.random().toString(36).slice(2,8)});if(e)d.set('e','true');if(ref&&!e)d.set('r',ref);if(navigator.webdriver)d.set('b','153');const u='https://techtalesbynaveen.goatcounter.com/count?'+d;try{if(navigator.sendBeacon&&navigator.sendBeacon(u))return}catch{}new Image().src=u};
+const N='Bill machine',go=()=>{const k=document.getElementById('lk');k?ttCount(N+': came before it opened',N+': came before it opened',1):ttCount('/games/bill-machine',N)};
+document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go();addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#run'))window.ttCount&&ttCount('Bill machine: started','Bill machine: started',1)},true);})();
+</script>
 <meta name="description" content="50 hungry people are waiting. A free Linux detective game. No typing, just tap.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TechTales by Naveen">
 <meta property="og:title" content="Can you fix the bill machine?"><meta property="og:description" content="50 hungry people are waiting. A free Linux detective game. No typing, just tap.">
@@ -214,7 +223,7 @@ const PICK=[
 function prevent(){const h=$('sheet');h.hidden=false;h.scrollTop=0;h.innerHTML=`<h2>It works. For how long?</h2><div class="who"><img alt="" src="${IMG.naveen}"><p>The machine writes about 5 GB of bills every month. What would you do, so nobody calls you again?</p></div><div class="pick">${PICK.map((p,i)=>`<button data-i="${i}"><strong>${p.t}</strong><pre>${p.c}</pre></button>`).join('')}</div><button class="go" id="res" hidden>See my result</button>`;
  let first=null;h.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const p=PICK[b.dataset.i];if(b.dataset.d)return;b.dataset.d=1;if(first===null)first=p.ok;S.fix=first;b.classList.add(p.ok?'y':'n');const e=document.createElement('p');e.textContent=p.w;b.append(e);if(p.ok)$('res').hidden=false});$('res').onclick=result}
 const WAY=[['systemctl status orders','Ask what happened. It names the error and the folder.'],['df -h','Check it: the disk is 100% full.'],['cd '+B,'Go where the error pointed.'],['ls -lh','See which files are big.'],['cat README.txt','Find out what is safe to delete.'],['rm bills-october.log','Remove only the file that has a copy.'],['systemctl restart orders','Now a restart helps.']];
-function result(){const L=[...new Set(S.lost)],clean=!L.length,h=$('sheet');
+function result(){window.ttCount&&ttCount('Bill machine: finished','Bill machine: finished',1);const L=[...new Set(S.lost)],clean=!L.length,h=$('sheet');
  const T=!clean?['The machine works. Uncle does not.','You lost '+L.join(', ').replace(/, ([^,]*)$/,' and $1')+'. On a real server, rm has no undo. Always find out what a file is before you delete it.']:S.n<=8&&!S.h&&S.saw.readme?['They will call you every time','You asked first, checked, read the note and removed only what was safe. That is how good engineers work.']:!S.saw.readme?['Fixed, with some luck','October really was safe to delete. But you never read the note, so you could not know that. Next time, check first.']:['The queue is eating again','You found the real cause and lost nothing. Can you do it again in seven or eight commands?'];
  h.innerHTML=`<h2></h2><p id="why"></p><div class="big"><div><b>${S.n}</b>commands (Naveen used 7)</div><div><b>${S.q}</b>people waiting</div><div><b>${S.h}</b>${S.h===1?'hint':'hints'} from Ovi</div></div>
  ${S.fix?'':'<p>Your first plan for next month would have hurt later. Now you know why.</p>'}<h3>One short way to solve it</h3><ol>${WAY.map(w=>`<li><code>${w[0]}</code>${w[1]}</li>`).join('')}</ol>

@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Did uncle pay? | TechTales by Naveen</title>
+<script>
+/* Counts visits, starts and finishes. No cookies, no names. Open any page with ?dontcount to leave this browser out, ?docount to undo it. */
+(()=>{const Q=location.search,seen={};let off=location.hostname!=='techtales-by-naveen.github.io'||/[?&]preview/.test(Q);
+try{if(/[?&]dontcount/.test(Q))localStorage.setItem('ttSkip','1');if(/[?&]docount/.test(Q))localStorage.removeItem('ttSkip');off=off||localStorage.getItem('ttSkip')==='1'}catch{}
+let ref='';try{const u=new URL(document.referrer);if(u.host!==location.host)ref=u.origin}catch{}
+window.ttCount=(p,t,e)=>{if(off||seen[p])return;seen[p]=1;const d=new URLSearchParams({p,t,s:screen.width,rnd:Math.random().toString(36).slice(2,8)});if(e)d.set('e','true');if(ref&&!e)d.set('r',ref);if(navigator.webdriver)d.set('b','153');const u='https://techtalesbynaveen.goatcounter.com/count?'+d;try{if(navigator.sendBeacon&&navigator.sendBeacon(u))return}catch{}new Image().src=u};
+const N='Did uncle pay',go=()=>{const k=document.getElementById('lk');k?ttCount(N+': came before it opened',N+': came before it opened',1):ttCount('/games/did-uncle-pay',N)};
+document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go();addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#run'))window.ttCount&&ttCount('Did uncle pay: started','Did uncle pay: started',1)},true);})();
+</script>
 <meta name="description" content="Find one bill in 5,000, and find out who never pays. A free Linux detective game. No typing, just tap.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TechTales by Naveen">
 <meta property="og:title" content="5,000 bills. Did uncle pay?"><meta property="og:description" content="Find one bill in 5,000, and find out who never pays. A free Linux detective game. No typing, just tap.">
@@ -169,7 +178,7 @@ function book(){const h=$('sheet');h.hidden=false;h.scrollTop=0;h.innerHTML='<h2
  h.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,j=+b.dataset.j;if(j===Q[i].a){S.ans[i]=j;mark()}else if(!b.dataset.d){b.dataset.d=1;b.className='n';S.bad++;$('s'+i).textContent=Q[i].w[j]}});
  mark();$('close').onclick=()=>{h.hidden=true;draw()};$('res').onclick=result}
 const WAY=[['head -3 bills.txt','Look at three lines first, to learn what each column means.'],['grep 3107 bills.txt','Show only the lines about uncle\'s bill.'],['grep -i -c UNPAID bills.txt','Count them. -i ignores capital letters, -c counts.'],[FULL,'Unpaid lines, only the names, same names together, count, biggest first.']];
-function result(){const h=$('sheet'),T=S.bad?['Case closed, after some wrong names',`You wrote ${S.bad} wrong ${S.bad===1?'answer':'answers'} on the way. In real life, that is an angry customer. Look at the evidence first, then answer.`]:S.n<=7&&!S.h?['Deepu can sleep tonight','No wrong answers, and only a few commands. That is how good engineers read logs.']:['Case closed','No wrong answers! Can you solve it again in four or five commands?'];
+function result(){window.ttCount&&ttCount('Did uncle pay: finished','Did uncle pay: finished',1);const h=$('sheet'),T=S.bad?['Case closed, after some wrong names',`You wrote ${S.bad} wrong ${S.bad===1?'answer':'answers'} on the way. In real life, that is an angry customer. Look at the evidence first, then answer.`]:S.n<=7&&!S.h?['Deepu can sleep tonight','No wrong answers, and only a few commands. That is how good engineers read logs.']:['Case closed','No wrong answers! Can you solve it again in four or five commands?'];
  h.innerHTML=`<h2></h2><div class="who"><img alt="The cow, chewing a cable" src="${IMG.cow}" class="cow"><p id="why"></p></div><div class="big"><div><b>${S.n}</b>commands (Naveen used 4)</div><div><b>${S.bad}</b>wrong answers</div><div><b>${S.read}</b>bills Deepu read by hand</div></div>
  <h3>One short way to solve it</h3><ol>${WAY.map(w=>`<li><code></code><span></span></li>`).join('')}</ol><h3>On your own laptop</h3><p>These commands only read files, so they are safe to try. Pick any text file and count a word: grep -i -c WORD FILE.</p><button class="go" id="again">Play again</button><button class="go two" id="copy">Copy my result</button><h3>More cases</h3><p><a href="../../">TechTales Town</a> has other cases to solve, and a <a href="../../terminal/">practice terminal</a> where you type the commands yourself. The stories behind them are on <a href="https://www.instagram.com/techtales_by_naveen/">Instagram</a> and <a href="https://www.youtube.com/@TechTales_by_Naveen">YouTube</a>.</p>`;
  h.querySelectorAll('li').forEach((l,i)=>{l.children[0].textContent=WAY[i][0];l.children[1].textContent=WAY[i][1]});h.querySelector('h2').textContent=T[0];$('why').textContent=T[1];h.scrollTop=0;$('again').onclick=start;
