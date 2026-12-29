@@ -11,7 +11,7 @@ Watch a story, then come here and try it yourself.
 | Folder | What you find | Where it works |
 |---|---|---|
 | [practice](practice/README.md) | Exercises for each story, with answers | Laptop, on a real Linux |
-| [games](games) | [Build your own dosa app](https://techtales-by-naveen.github.io/90-days-of-devops/games/build-your-dosa-app/), [The bill machine](https://techtales-by-naveen.github.io/90-days-of-devops/games/bill-machine/) and [Did uncle pay?](https://techtales-by-naveen.github.io/90-days-of-devops/games/did-uncle-pay/). New games open [in the town](https://techtales-by-naveen.github.io/90-days-of-devops/) together with their stories | Phone or laptop |
+| [games](games) | [Build your own dosa app](https://techtales-by-naveen.github.io/90-days-of-devops/games/build-your-dosa-app/). New games open [in the town](https://techtales-by-naveen.github.io/90-days-of-devops/) together with their stories | Phone or laptop |
 | [terminal](terminal) | [Practice terminal](https://techtales-by-naveen.github.io/90-days-of-devops/terminal/) with ten small tasks | Phone or laptop |
 
 New to Linux? Start with the terminal. Nothing there is real, so nothing can break.
