@@ -1,24 +1,41 @@
-# 90 Days of DevOps 🐄
+# 90 Days of DevOps
 
-Practice for **[TechTales by Naveen](https://www.youtube.com/@TechTales_by_Naveen)**: learn tech with funny stories.
+Free notes to learn DevOps from the beginning, one topic a day. No experience needed.
 
-Watch a story, then come here and try it yourself.
+Each day has its own folder. Open the folder, read the notes from top to bottom, and take 10 to 15 minutes.
 
-**[Open TechTales Town](https://techtales-by-naveen.github.io/90-days-of-devops/)**: games and a practice terminal, on your phone or laptop. No account needed.
+## Notes
 
-## What is here
+The first notes come on **January 1, 2027**. After that, a new folder is added every day.
 
-| Folder | What you find | Where it works |
+## What we will learn
+
+| | Topic | What it is about |
 |---|---|---|
-| [practice](practice/README.md) | Exercises for each story, with answers | Laptop, on a real Linux |
-| [games](games) | [Build your own dosa app](https://techtales-by-naveen.github.io/90-days-of-devops/games/build-your-dosa-app/). New games open [in the town](https://techtales-by-naveen.github.io/90-days-of-devops/) together with their stories | Phone or laptop |
-| [terminal](terminal) | [Practice terminal](https://techtales-by-naveen.github.io/90-days-of-devops/terminal/) with ten small tasks | Phone or laptop |
+| 1 | Applications and SDLC | What software is made of, and how teams make it |
+| 2 | Linux | The system that runs most servers |
+| 3 | Networking | How computers find and talk to each other |
+| 4 | Git | How teams save and share code |
+| 5 | Python | How to automate small jobs |
+| 6 | CI/CD | How code is built, tested and released automatically |
+| 7 | Docker | How to pack an app so it runs the same everywhere |
+| 8 | Cloud | How to use computers that belong to a cloud provider |
+| 9 | Terraform | How to create servers and networks with code |
+| 10 | Ansible | How to set up many servers in the same way |
+| 11 | Kubernetes | How to run many containers together |
+| 12 | GitOps | How to use Git as the source of truth for running systems |
+| 13 | Monitoring | How to know that a system is healthy |
+| 14 | AI tools | How AI can help with DevOps work |
+| 15 | One real project | Everything together, from code to users |
 
-New to Linux? Start with the terminal. Nothing there is real, so nothing can break.
+## How to use these notes
 
-## Follow the stories
+1. Follow the days in order. Later topics use what you learned before.
+2. Write the important points in your own words.
+3. Come back to the **Words to remember** at the end of each page.
 
-- YouTube: [@TechTales_by_Naveen](https://www.youtube.com/@TechTales_by_Naveen)
-- Instagram: [@techtales_by_naveen](https://www.instagram.com/techtales_by_naveen)
+## Found a mistake?
 
-Found a mistake? Open an **issue** and tell me. If this helped you, a ⭐ helps others find it.
+Open an **issue** and tell me. If these notes help you, a ⭐ helps others find them.
+
+Made by [TechTales by Naveen](https://www.youtube.com/@TechTales_by_Naveen)
